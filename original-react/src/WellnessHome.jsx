@@ -39,8 +39,8 @@ export default function WellnessHome(){
   <section className="wellness-home-hero">
    <div className="wellness-home-hero-veil" aria-hidden="true"/>
    <div className="wellness-home-hero-inner">
-    <span className="wellness-home-greeting">{welcome}{first?", "+first:""}</span>
-    <h1>Make space for yourself.</h1>
+    
+    <h1>Welcome{first?", "+first:""}.</h1>
     <Link className="wellness-home-primary" to="/guided" search={{session:"two-minute-reset"}}><Play size={18} fill="currentColor"/> Begin</Link>
     {!loading&&activeDays>0&&<div className="wellness-home-tiny-progress">{streak?streak+" day streak":activeDays+" days practiced"}</div>}
    </div>
