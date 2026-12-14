@@ -1,0 +1,1 @@
+import React from "react";export function Link({to="/",search,children,...props}){const q=search?new URLSearchParams(search).toString():"";const href=to+(q?(to.includes("?")?"&":"?")+q:"");return <a href={href} {...props}>{children}</a>}
