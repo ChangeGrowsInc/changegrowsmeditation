@@ -1,0 +1,280 @@
+{
+  "recoveredAt": "2026-12-14T14:37:50.105Z",
+  "files": [
+    {
+      "path": "scenes/sage.jpg",
+      "bytes": 168888,
+      "sha256": "64275cc2d636865c6ed3ba108cb276da227bf6a5ac847ca268bed20e550d19f0"
+    },
+    {
+      "path": "scenes/peach.jpg",
+      "bytes": 148746,
+      "sha256": "ae771f52c84137c0931e72ca261d0feb99df39c2ea9a044c86e06f0e99382ad1"
+    },
+    {
+      "path": "scenes/coast.jpg",
+      "bytes": 185809,
+      "sha256": "44f1c70d512ce12ed596d2e98947446955088ddae66486ca772a581cc81538fd"
+    },
+    {
+      "path": "scenes/glacier.jpg",
+      "bytes": 183460,
+      "sha256": "bfc5d165c73e59f1da0f4d885233684d3c4a0bce8250a1ba9929b46c3a55de04"
+    },
+    {
+      "path": "audio/rain.mp3",
+      "bytes": 1578651,
+      "sha256": "ecceb923a3977771ea42a5ba9aeff503d463218676cb94d1eb315205f7508ebc"
+    },
+    {
+      "path": "audio/river.mp3",
+      "bytes": 634633,
+      "sha256": "1c7bfaae3f54cd9824fc11c0d11351a0905adcc9e35bd105a9e1d237cbfc4080"
+    },
+    {
+      "path": "audio/forest.mp3",
+      "bytes": 783994,
+      "sha256": "9c1ad3fb48f8e7f7e4f2b38659c405c2acdbb7c66112a6e021c46545e9925949"
+    },
+    {
+      "path": "narration/two-minute-reset/0.mp3",
+      "bytes": 196992,
+      "sha256": "0f82805959d00cbce3f822cc13a4fba621fd3f45618560acfff9aac54b9dbd07"
+    },
+    {
+      "path": "narration/two-minute-reset/1.mp3",
+      "bytes": 157056,
+      "sha256": "e7336d6be41b34b6199d9ab4ca1548f4dd4877cc9bf9013f426ea0de5aa25a8d"
+    },
+    {
+      "path": "narration/two-minute-reset/2.mp3",
+      "bytes": 160512,
+      "sha256": "7598f23ef34de57ee4ec427c70a94a09ab811bee859b479e3cbc7dd86bd79902"
+    },
+    {
+      "path": "narration/two-minute-reset/3.mp3",
+      "bytes": 160512,
+      "sha256": "dff8670c733b7b56c93a99a368eebcf95722dde78456bdcc6550b6e452519af3"
+    },
+    {
+      "path": "narration/two-minute-reset/4.mp3",
+      "bytes": 192384,
+      "sha256": "18f2e465acf96aa2bfa6a316051a612dfd021c2ba97b3ee3f8ac9241069b4d23"
+    },
+    {
+      "path": "narration/first-breath/0.mp3",
+      "bytes": 137472,
+      "sha256": "f1eea5704aa8aad48e136aee5afbcffbc6c75a3f63afd185ab99925df8134b02"
+    },
+    {
+      "path": "narration/first-breath/1.mp3",
+      "bytes": 176640,
+      "sha256": "62f98c113475a9b3988342182ada1fb4a12643c5cefebe4f2b9377c3fc362def"
+    },
+    {
+      "path": "narration/first-breath/2.mp3",
+      "bytes": 158976,
+      "sha256": "0f9c52a95809a2c629ad9e7b5a2315431e55e02a6db1680b61c8bebdabfe4d81"
+    },
+    {
+      "path": "narration/first-breath/3.mp3",
+      "bytes": 126720,
+      "sha256": "579be471871891973928a53d624ff4dc3df2e36ade9a9a4ffe43541bf6ee2813"
+    },
+    {
+      "path": "narration/first-breath/4.mp3",
+      "bytes": 152448,
+      "sha256": "625cbda10473b4173d114aeb588c9d766f9aa543d126596ab015e16d20ec58bd"
+    },
+    {
+      "path": "narration/release-the-day/0.mp3",
+      "bytes": 185856,
+      "sha256": "ce2a0f7cd22c2d702faae7b8feaa864205a5325c4505943e4feef988239f1816"
+    },
+    {
+      "path": "narration/release-the-day/1.mp3",
+      "bytes": 173952,
+      "sha256": "458522b0698ca725eb25b88d3acd0ac97918bf5c54b097cbb950a7f697586996"
+    },
+    {
+      "path": "narration/release-the-day/2.mp3",
+      "bytes": 183168,
+      "sha256": "130919a50d2307a7e58dbf2d1733810f2c8ab60bbda269a9eb7137dd5051b92e"
+    },
+    {
+      "path": "narration/release-the-day/3.mp3",
+      "bytes": 168192,
+      "sha256": "c09a1b3b57bde4c68f37ecc43498f22720f9f67b226ac01def666591ffebceb9"
+    },
+    {
+      "path": "narration/release-the-day/4.mp3",
+      "bytes": 182016,
+      "sha256": "a1b14b8c57dd49a4ad4a835edcd285b53c8347eb6b8559a147c8eddfb028d1bd"
+    },
+    {
+      "path": "narration/release-the-day/5.mp3",
+      "bytes": 138624,
+      "sha256": "73bbe48f6dd444d20045da4fd6f73085d6d08e85cc8bba8f96828eb878215dc7"
+    },
+    {
+      "path": "narration/find-your-focus/0.mp3",
+      "bytes": 135552,
+      "sha256": "1ef8795d0603d15e95f73e3fbe48d9443318ce0a16ab8c627ca3a65cd5452af1"
+    },
+    {
+      "path": "narration/find-your-focus/1.mp3",
+      "bytes": 137472,
+      "sha256": "90cf1ff062680efb219b86df359483a7a108b3e76b21f406ecf675dadf4b10c8"
+    },
+    {
+      "path": "narration/find-your-focus/2.mp3",
+      "bytes": 158976,
+      "sha256": "62ed46ddbf7481f127c777ffdbb4377783d8bb123f195a9a4d8244315b58fae1"
+    },
+    {
+      "path": "narration/find-your-focus/3.mp3",
+      "bytes": 165504,
+      "sha256": "b6dadd5102b12a30f62602c822f3e652a19af391cd2998177554206bcea28c08"
+    },
+    {
+      "path": "narration/find-your-focus/4.mp3",
+      "bytes": 149376,
+      "sha256": "0c5243abc4c5c1fa2d4f007c248480ac8ac9558f9b18a408a6c860fed1116c3f"
+    },
+    {
+      "path": "narration/find-your-focus/5.mp3",
+      "bytes": 123648,
+      "sha256": "1d02869af6cb88e05f56ac0a3007c84a981e2e4414bd43eb53c1ce9731b3ee4e"
+    },
+    {
+      "path": "narration/soften-the-edges/0.mp3",
+      "bytes": 152448,
+      "sha256": "564303efa16121d3c17619ead975d1a1e33bde0c5303874281229a1d7ca0d341"
+    },
+    {
+      "path": "narration/soften-the-edges/1.mp3",
+      "bytes": 141312,
+      "sha256": "9e8fb871655b511122a8f0fcb41f8423ba4e0e6f0e3ef08845ddac00a45bd73a"
+    },
+    {
+      "path": "narration/soften-the-edges/2.mp3",
+      "bytes": 129408,
+      "sha256": "78237999966321cff7ed72c790dc736afdfc98d989f1208a0dc571e3db17f1cd"
+    },
+    {
+      "path": "narration/soften-the-edges/3.mp3",
+      "bytes": 157824,
+      "sha256": "4933300e189b10ff43286fb1d6553521afbeb31babe388bfc98ddb5c64959b0a"
+    },
+    {
+      "path": "narration/soften-the-edges/4.mp3",
+      "bytes": 169344,
+      "sha256": "74af109663226f8ef818729c9495275ce9b34a34ef5dfafc2643e67a8126a173"
+    },
+    {
+      "path": "narration/soften-the-edges/5.mp3",
+      "bytes": 167424,
+      "sha256": "7614b1ed04c9777436b7bba819efa96d7e09c23fea64ed5dc36eef77c0dfa2d0"
+    },
+    {
+      "path": "narration/soften-the-edges/6.mp3",
+      "bytes": 155904,
+      "sha256": "38f0e9ef0b845d7940812f78b038faf5cfb60542bb3d9de1be0f5668d5510c63"
+    },
+    {
+      "path": "narration/sleep-transition/0.mp3",
+      "bytes": 175872,
+      "sha256": "5ea69d62dfab384b065c77c430dd6dc315d6674a2c5745e248ba83b73166525f"
+    },
+    {
+      "path": "narration/sleep-transition/1.mp3",
+      "bytes": 133632,
+      "sha256": "22b701ed43eb1301fcfdad3250e2fe46665c01b2586056bdca3307c6477fded2"
+    },
+    {
+      "path": "narration/sleep-transition/2.mp3",
+      "bytes": 110592,
+      "sha256": "ac001b7332157e6f414d2b7ccdc79fc515fb102515996d47920c50bc79fbeb9e"
+    },
+    {
+      "path": "narration/sleep-transition/3.mp3",
+      "bytes": 162432,
+      "sha256": "0e067d6c714929023d9381deb6ddb0086c61d5b0f6a3dddc706f9ed71a44e34b"
+    },
+    {
+      "path": "narration/sleep-transition/4.mp3",
+      "bytes": 145920,
+      "sha256": "71ea4965fef495f39ebdab7f4b82e25f57859ab76f6ab6b7c501da8baecaf054"
+    },
+    {
+      "path": "narration/sleep-transition/5.mp3",
+      "bytes": 122496,
+      "sha256": "071c32cd934d6e2732ce55c87334d0e7a300480bd1403e01f456e3c237ea821b"
+    },
+    {
+      "path": "narration/return-to-yourself/0.mp3",
+      "bytes": 165504,
+      "sha256": "13e03bf24e5c17e8e779a4dafab923d472e2805c170efdae087c4d5187b2306a"
+    },
+    {
+      "path": "narration/return-to-yourself/1.mp3",
+      "bytes": 157056,
+      "sha256": "5f2a5bf9f982f17564f4c7cf7e89ffcf07f1be2cb810f4b34e6f18801f8d177c"
+    },
+    {
+      "path": "narration/return-to-yourself/2.mp3",
+      "bytes": 144000,
+      "sha256": "a015abca87cd2e50b4e9b74d352e3d285b50403a7adbf671f48152a0145f9419"
+    },
+    {
+      "path": "narration/return-to-yourself/3.mp3",
+      "bytes": 158976,
+      "sha256": "b54355fb203af46d2c7d35d40beecea4c75d1f1e6ee2a454df4be2179d654d78"
+    },
+    {
+      "path": "narration/return-to-yourself/4.mp3",
+      "bytes": 136704,
+      "sha256": "08a514c1e1e4313c5c9cb15cd48d69b8f009831aa9db4643a79e4a406e989bee"
+    },
+    {
+      "path": "narration/return-to-yourself/5.mp3",
+      "bytes": 132096,
+      "sha256": "82b1b6eeb24d8534f04032824a8b9f53864afebd27041e3db712fa09f689311c"
+    },
+    {
+      "path": "narration/quiet-gratitude/0.mp3",
+      "bytes": 164352,
+      "sha256": "e930cacd0d8ff1e9fec27b0ebdfbc0fe81c5e456d67ae10b7e3761c7b67a1e86"
+    },
+    {
+      "path": "narration/quiet-gratitude/1.mp3",
+      "bytes": 153984,
+      "sha256": "632d178a3307e9172c0f47d2755524feec4a9dcf466e24a1ffa8c3ce687baa0b"
+    },
+    {
+      "path": "narration/quiet-gratitude/2.mp3",
+      "bytes": 96384,
+      "sha256": "b1af2fb4ec0ac42fff43dc080eed259c9403d401a72b32729c9a485a8ad0c326"
+    },
+    {
+      "path": "narration/quiet-gratitude/3.mp3",
+      "bytes": 170880,
+      "sha256": "1721f49935e93ae75b9fe6a99977b7f2b053b9705e0fcb565bb4d557b7a5a70a"
+    },
+    {
+      "path": "narration/quiet-gratitude/4.mp3",
+      "bytes": 133632,
+      "sha256": "be57b930c5a4bd8985c32fac929a198b27b0886f9a5af0907b913d3358346707"
+    },
+    {
+      "path": "narration/quiet-gratitude/5.mp3",
+      "bytes": 137472,
+      "sha256": "c27d640f81bfcd6da1ffa44ed4044d66afa312877dabfed205a0a7a6f4070367"
+    },
+    {
+      "path": "narration/quiet-gratitude/6.mp3",
+      "bytes": 122496,
+      "sha256": "334bdf2f7b1cb58ea0cff41fdea7180d5b5e7b1aa0ce4e21ce41458f594afaa2"
+    }
+  ]
+}
