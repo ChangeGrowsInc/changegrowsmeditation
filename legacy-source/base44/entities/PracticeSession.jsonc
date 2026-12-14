@@ -1,0 +1,45 @@
+{
+  "name": "PracticeSession",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The local practice date in YYYY-MM-DD format."
+    },
+    "practice_type": {
+      "type": "string",
+      "enum": [
+        "meditation",
+        "breathwork"
+      ],
+      "description": "Which Practice Studio activity was completed."
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Completed session duration in minutes, when available."
+    }
+  },
+  "required": [
+    "date",
+    "practice_type"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

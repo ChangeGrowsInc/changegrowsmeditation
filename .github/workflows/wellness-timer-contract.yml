@@ -1,0 +1,17 @@
+name: Wellness timer contract
+on:
+  pull_request:
+  push:
+    branches: [restore-wellness-from-base44]
+jobs:
+  free-timer:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify free meditation durations
+        run: node --test restored-src/tests/meditation-duration-policy.test.mjs
