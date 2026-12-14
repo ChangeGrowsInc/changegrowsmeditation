@@ -129,6 +129,7 @@ export default {
     if(url.pathname.startsWith('/api/data/'))return handleData(req,env,url,session);
     return error('Not found.',404);
    }
+   if(req.method==='GET'&&env.WELLNESS_PUBLIC_FREE==='true'&&['/quote-generator','/affirmation-generator','/gatha-generator'].includes(url.pathname))return new Response(null,{status:302,headers:{location:env.WELLNESS_PUBLIC_ORIGIN+'/#'+url.pathname.slice(1),'cache-control':'no-store'}});
    if(req.method!=='GET'||url.pathname!=='/')return error('Not found.',404);
    const contentSecurityPolicy="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://accounts.changegrowsinc.com "+env.SUPABASE_URL+"; media-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
    return new Response(MARKUP,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':contentSecurityPolicy,'x-frame-options':'DENY','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':env.WELLNESS_PUBLIC_FREE==='true'?'index,follow':'noindex,nofollow'}});
