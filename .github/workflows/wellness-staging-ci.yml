@@ -2,9 +2,9 @@ name: Wellness independent staging checks
 on:
   push:
     branches: [restore-wellness-from-base44]
-    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs', 'tests/public-free.test.mjs', '.github/workflows/wellness-staging-ci.yml']
+    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs', 'tests/public-free.test.mjs', 'tests/generators.test.mjs', '.github/workflows/wellness-staging-ci.yml']
   pull_request:
-    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs', 'tests/public-free.test.mjs']
+    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs', 'tests/public-free.test.mjs', 'tests/generators.test.mjs']
 permissions:
   contents: read
 jobs:
@@ -23,4 +23,5 @@ jobs:
           node --check app/client.mjs
           node --check app/styles.mjs
           node --check app/billing.mjs
-          node --test tests/staging-app.test.mjs tests/billing-and-recovery.test.mjs tests/public-free.test.mjs restored-src/tests/meditation-duration-policy.test.mjs
+          node --check app/generator-content.mjs
+          node --test tests/staging-app.test.mjs tests/billing-and-recovery.test.mjs tests/public-free.test.mjs tests/generators.test.mjs restored-src/tests/meditation-duration-policy.test.mjs
