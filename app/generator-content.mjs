@@ -166,3 +166,18 @@ const practices = [
 
 export const AFFIRMATION_LIBRARY = {groups,confidenceGroup};
 export const GATHA_LIBRARY = practices;
+
+/* Original Base44 Eight Pillars educational content. */
+const pillars = [
+  { title: "Emotional", image: "foggy-conifers", description: "How you feel matters. This is about understanding your emotions, finding support, and having room to work through difficult days.", examples: "Mental health · Stress · Self-understanding · Resilience" },
+  { title: "Physical", image: "alpine-meadow-sunrise", description: "Taking care of your body through movement, nourishing food, good sleep, and the care that keeps you healthy.", examples: "Movement · Nutrition · Sleep · Preventive care" },
+  { title: "Social", image: "palm-cove-golden-hour", description: "The people in your life matter. Connection, friendship, family, and community all have a place in your well-being.", examples: "Friendships · Family · Belonging · Community" },
+  { title: "Intellectual", image: "wildflower-valley", description: "Keep learning, asking questions, making things, and exploring ideas that interest you.", examples: "Learning · Reading · Creativity · New skills" },
+  { title: "Spiritual", image: "peaks-mirror-dusk", description: "Make space for what gives your life meaning. That may be faith, your values, time in nature, or quiet reflection.", examples: "Purpose · Faith · Values · Reflection" },
+  { title: "Occupational", image: "golden-grassland", description: "Your work is part of your life. Finding purpose in it, growing your career, or building a business can matter to your well-being.", examples: "Career · Entrepreneurship · Meaningful work · Balance" },
+  { title: "Financial", image: "canyon-at-dusk", description: "Money affects your choices and your peace of mind. Learn to manage it, save, plan ahead, and build a more secure future.", examples: "Budgeting · Saving · Financial knowledge · Income" },
+  { title: "Environmental", image: "sea-cliffs-sunset", description: "The places around you affect how you feel. A safe, comfortable space and time outdoors both count.", examples: "Home · Nature · Safe spaces · Sustainability" },
+];
+
+
+export const WELLNESS_PILLARS = pillars;
