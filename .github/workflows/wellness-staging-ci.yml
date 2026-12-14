@@ -22,4 +22,5 @@ jobs:
           node --check app/guided.mjs
           node --check app/client.mjs
           node --check app/styles.mjs
-          node --test tests/staging-app.test.mjs restored-src/tests/meditation-duration-policy.test.mjs
+          node --check app/billing.mjs
+          node --test tests/staging-app.test.mjs tests/billing-and-recovery.test.mjs restored-src/tests/meditation-duration-policy.test.mjs
