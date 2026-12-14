@@ -1,0 +1,1 @@
+import React from "react";export default function BohoChat(){return <div className="cg-original-boho-fallback"><strong>Ask Boho</strong><p>Continue your wellness conversation with Boho.</p><a href="https://boho.chat/" target="_blank" rel="noopener noreferrer">Open Boho</a></div>}

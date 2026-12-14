@@ -1,0 +1,36 @@
+name: Wellness original React build
+on:
+  push:
+    branches:
+      - restore/base44-visual-parity
+    paths:
+      - 'original-react/**'
+      - 'public/media/**'
+      - '.github/workflows/wellness-original-react.yml'
+  pull_request:
+    paths:
+      - 'original-react/**'
+      - 'public/media/**'
+permissions:
+  contents: read
+jobs:
+  react-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install React dependencies
+        working-directory: original-react
+        run: npm install --no-audit --no-fund
+      - name: Build original React application
+        working-directory: original-react
+        run: npm run build
+      - name: Check recovered assets in build
+        run: |
+          test -f original-react/dist/index.html
+          test -f original-react/dist/media/scenes/sage.jpg
+          test -f original-react/dist/media/scenes/coast.jpg
+          test -f original-react/dist/media/audio/rain.mp3
+          test -f original-react/dist/media/narration/two-minute-reset/0.mp3

@@ -1,0 +1,52 @@
+{
+  "name": "QuoteReading",
+  "type": "object",
+  "properties": {
+    "quote_id": {
+      "type": "string",
+      "description": "Id of the Quote this deep dive belongs to."
+    },
+    "reading": {
+      "type": "string",
+      "description": "Member-only long-form reflection on the quote."
+    },
+    "action": {
+      "type": "string",
+      "description": "One small thing to try today."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional short note about this deep dive."
+    },
+    "is_sample": {
+      "type": "boolean",
+      "description": "When true, this reading is a public sample available without membership."
+    }
+  },
+  "required": [
+    "quote_id",
+    "reading"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
