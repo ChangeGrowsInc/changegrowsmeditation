@@ -1,50 +1,83 @@
-/* Quiet character-led Wellness home */
-.wellness-home{background:linear-gradient(132deg,#faf7ee 0%,#f1f0e6 53%,#f8f5ed 100%);color:#263f32;min-height:100vh}
-.wellness-home-shell{max-width:1450px;margin:auto;padding:24px clamp(17px,4.3vw,65px) 90px}
-.wellness-home-hero{height:clamp(260px,30vw,340px);position:relative;overflow:hidden;isolation:isolate;border-radius:20px;background:radial-gradient(ellipse at 86% 10%,#dce7d5 0%,transparent 43%),radial-gradient(ellipse at 12% 91%,#f5e9d7 0%,transparent 56%),linear-gradient(120deg,#f4eedf 0%,#e6e8d8 100%);display:flex;align-items:center}
-.wellness-home-hero-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;background:repeating-linear-gradient(110deg,transparent 0,transparent 44px,#fff8 45px,#fff8 46px)}
-.wellness-home-hero-inner{padding:clamp(28px,5vw,66px);position:relative;z-index:2}
-.wellness-home-hero h1{font-family:var(--well-display);font-size:clamp(48px,5vw,68px);font-weight:750;letter-spacing:-.07em;line-height:1.1;margin:0 0 23px;color:#224b35}
-.wellness-home-primary{display:inline-flex;align-items:center;gap:11px;padding:14px 22px;border-radius:100px;background:#24553b;color:#fffef6;font-size:13px;font-weight:800;box-shadow:0 7px 17px #265a391c;transition:transform .2s,background .2s}
-.wellness-home-primary:hover{background:#19402c;transform:translateY(-2px)}
-.wellness-home-hero-art{position:absolute;right:4%;top:10%;height:80%;width:36%;display:grid;place-items:center;pointer-events:none}
-.wellness-home-hero-art img{width:clamp(84px,13vw,162px);height:auto;max-height:55%;object-fit:contain;opacity:.85;filter:drop-shadow(0 11px 19px #346b4721);animation:wellness-small-float 8s ease-in-out infinite alternate}
-.wellness-home-orbit{position:absolute;display:block;width:68%;aspect-ratio:1;border:1px solid #6b957242;border-radius:50%;transform:rotate(-20deg)}
-.wellness-home-orbit.orbit-two{width:90%;border-color:#8eaa8750;transform:rotate(25deg);clip-path:ellipse(49% 46%)}
-@keyframes wellness-small-float{from{transform:translateY(5px) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
-.wellness-home-generators,.wellness-home-activities,.wellness-home-section{margin-top:31px}
-.wellness-home-section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 16px}
-.wellness-home-section-head h2{font-size:clamp(22px,2.7vw,30px);font-family:var(--well-display);font-weight:800;letter-spacing:-.055em;margin:0}
-.wellness-home-section-head>a{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-decoration:underline;text-decoration-color:#9eb29e;text-underline-offset:7px}
-.wellness-home-generator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.wellness-home-generator-card{min-height:145px;border-radius:15px;padding:22px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;transition:transform .22s,box-shadow .22s;border:1px solid #304d3921}
-.well-gen-warm{background:linear-gradient(140deg,#f5e7d9,#f1d6c2)}.well-gen-sage{background:linear-gradient(140deg,#e1ebdf,#cddfd1)}.well-gen-blue{background:linear-gradient(140deg,#e1e9e7,#d4dfe8)}
-.wellness-home-generator-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #21412d1a}
-.wellness-home-generator-symbol{display:grid;place-items:center;height:39px;width:39px;border:1px solid #34594035;border-radius:50%;background:#ffffff63;color:#26523c}
-.wellness-home-generator-copy{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#224333;font-size:clamp(17px,1.9vw,24px);font-weight:800;letter-spacing:-.04em}
-.wellness-home-generator-decoration{position:absolute;right:-8%;top:-30%;width:48%;height:130%;opacity:.16;filter:blur(0px);background-size:cover;background-position:center;transform:rotate(-16deg);clip-path:ellipse(35% 53%)}
-.wellness-home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.wellness-home-shortcut{min-height:165px;position:relative;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:19px;color:white;transition:transform .22s;isolation:isolate}
-.wellness-home-shortcut:hover{transform:translateY(-3px)}
-.wellness-home-shortcut-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff2e;border:1px solid #ffffff8a;backdrop-filter:blur(10px)}
-.wellness-home-shortcut strong{font-size:clamp(16px,1.5vw,21px);font-weight:800;letter-spacing:-.045em;text-shadow:0 2px 14px #152b2299}
-.wellness-home-shortcut-arrow{position:absolute;bottom:19px;right:17px}
-.wellness-home-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 19px}
-.wellness-home-filters button{border:1px solid #cbd8c9;background:#fffefa;color:#45634c;border-radius:100px;padding:10px 16px;white-space:nowrap;font-size:12px;font-weight:750}
-.wellness-home-filters button[aria-pressed=true]{background:#285c3f;color:white;border-color:#285c3f}
-.wellness-home-session-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.wellness-session-tile{background:#fffefa;border:1px solid #dce5d9;border-radius:14px;overflow:hidden;transition:transform .2s}
-.wellness-session-tile:hover{transform:translateY(-3px)}
-.wellness-session-image{height:190px;display:flex;justify-content:space-between;align-items:end;padding:15px;background-size:cover;background-position:center}
-.wellness-session-time{font-size:10px;letter-spacing:.1em;font-weight:850;background:#153829aa;color:#fff;border-radius:100px;padding:8px 12px}
-.wellness-session-play{display:grid;place-items:center;height:38px;width:38px;border-radius:50%;border:1px solid #ffffffaa;background:#ffffff38;color:#fff;backdrop-filter:blur(8px)}
-.wellness-session-copy{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px}
-.wellness-session-copy strong{font-weight:800;font-size:15px;letter-spacing:-.025em}
-.wellness-home-library-links{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wellness-home-library-links>a{padding:19px;display:flex;gap:11px;align-items:center;border-radius:12px;color:#2c543b;background:#e5ecdf;border:1px solid #d5dfcf}
-.wellness-home-library-links>a:nth-child(2){background:#f0e7da}.wellness-home-library-links>a:nth-child(3){background:#e3ebe9}
-.wellness-home-library-links strong{font-size:14px;flex:1}
-.wellness-home-boho-launch{margin-top:25px;text-align:right}.wellness-home-boho-launch>button{background:#25573d;color:white;border:0;border-radius:100px;padding:12px 23px;font-weight:800;font-size:12px}.wellness-home-boho{text-align:left;margin-top:14px}
-@media(max-width:870px){.wellness-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.wellness-home-session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.wellness-home-shell{padding:14px 15px 65px}.wellness-home-hero{height:255px;border-radius:15px}.wellness-home-hero-inner{padding:25px}.wellness-home-hero h1{font-size:46px;margin-bottom:19px}.wellness-home-hero-art{right:-4%;width:42%;opacity:.65}.wellness-home-hero-art img{width:90px}.wellness-home-generator-grid{grid-template-columns:1fr;gap:10px}.wellness-home-generator-card{min-height:109px;padding:18px}.wellness-home-generator-decoration{width:40%}.wellness-home-activities{margin-top:26px}.wellness-home-shortcuts{gap:9px}.wellness-home-shortcut{min-height:132px;padding:14px}.wellness-home-shortcut strong{font-size:16px}.wellness-home-section{margin-top:30px}.wellness-home-session-grid{grid-template-columns:1fr}.wellness-session-image{height:185px}.wellness-home-library-links{grid-template-columns:1fr}.wellness-home-library-links>a{padding:17px}}
-@media(prefers-reduced-motion:reduce){.wellness-home-hero-art img{animation:none}}
+/* ChangeGrows Wellness Studio / Concept III
+   Original editorial geometry, accessible hierarchy, deliberate spacing.
+   No stock images, fake data, generic dashboard metrics or decorative giant brand mark. */
+.cg-v4-home{background:#f7f5ef;color:#19342a;min-height:100vh}
+.cg-v4-app-shell{max-width:1470px;margin:0 auto;display:grid;grid-template-columns:204px minmax(0,1fr);column-gap:43px;padding:35px clamp(20px,3.8vw,58px) 100px}
+.cg-v4-sidebar{border-right:1px solid #e2e4d9;padding:9px 20px 30px 0;display:flex;flex-direction:column;min-height:710px}
+.cg-v4-sidebar-label,.cg-v4-kicker{font-weight:850;font-size:10px;letter-spacing:.16em;color:#7a8b7c}
+.cg-v4-sidebar-label{margin:0 0 23px 13px}
+.cg-v4-sidebar nav{display:flex;flex-direction:column;gap:5px}
+.cg-v4-side-link{min-height:44px;display:flex;gap:12px;align-items:center;padding:0 13px;border-radius:9px;color:#596f60;font-size:13px;font-weight:700;transition:background .18s,color .18s}
+.cg-v4-side-link:hover{background:#eff0e7;color:#264b34}
+.cg-v4-side-link.active{background:#285840;color:#fff}
+.cg-v4-side-bottom{margin-top:auto;display:grid;gap:15px;padding-left:12px;padding-top:40px}
+.cg-v4-side-bottom a{display:flex;gap:11px;align-items:center;font-size:12px;color:#667e6b;font-weight:750}
+.cg-v4-content{min-width:0}
+.cg-v4-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 0 25px}
+.cg-v4-intro h1{font-family:var(--well-display);font-size:clamp(31px,3.2vw,43px);font-weight:850;letter-spacing:-.065em;line-height:1.14;margin:9px 0 0}
+.cg-v4-period{color:#e59b6d}
+.cg-v4-intro p{font-size:13px;font-weight:600;color:#7c8c7f;margin:0 0 4px}
+.cg-v4-tool-row,.cg-v4-practices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cg-v4-generator{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:142px;padding:20px 22px;border-radius:13px;overflow:hidden;isolation:isolate;color:#2c4234;transition:transform .2s,box-shadow .2s}
+.cg-v4-generator:hover,.cg-v4-practice:hover,.cg-v4-session:hover{transform:translateY(-3px);box-shadow:0 14px 30px #1c3d2914}
+.cg-v4-peach{background:#f3d6c4}.cg-v4-sage{background:#dfe8d9}.cg-v4-lilac{background:#e4d9eb}
+.cg-v4-generator:after{content:"";position:absolute;z-index:-1;right:-30px;top:-51px;width:175px;height:175px;border:1px solid #ffffff8a;border-radius:53% 47% 60% 40%;transform:rotate(37deg);box-shadow:0 0 0 18px #ffffff24,0 0 0 43px #ffffff20}
+.cg-v4-tool-icon{display:grid;place-items:center;height:38px;width:38px;border-radius:10px;background:#ffffff60}
+.cg-v4-generator-label{font-size:18px;line-height:1.1;letter-spacing:-.045em;font-weight:800;padding-right:22px}
+.cg-v4-tool-arrow{position:absolute;right:18px;bottom:19px}
+.cg-v4-practices{margin-top:14px}
+.cg-v4-practice{min-height:190px;position:relative;isolation:isolate;overflow:hidden;border-radius:13px;color:#fff;padding:23px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;transition:transform .2s,box-shadow .2s}
+.cg-v4-practice-forest{background:#1c4a39}.cg-v4-practice-wave{background:#1a4a43}.cg-v4-practice-moon{background:#273f55}
+.cg-v4-practice-icon{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff87;display:grid;place-items:center;position:relative;z-index:2;background:#ffffff17}
+.cg-v4-practice>strong{font-size:19px;letter-spacing:-.04em;position:relative;z-index:2}
+.cg-v4-practice-arrow{position:absolute;bottom:22px;right:20px;z-index:2}
+.cg-artwork{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;isolation:isolate}
+.cg-artwork-sun{position:absolute;display:block;width:100px;height:100px;border-radius:50%;top:14%;right:14%;background:#f6dec8;opacity:.86}
+.cg-artwork-sweep{position:absolute;display:block;width:128%;height:72%;left:-12%;border-radius:49% 53% 0 0/43% 54% 0 0;transform:rotate(-16deg)}
+.cg-artwork-sweep-one{background:#84a594;top:37%}
+.cg-artwork-sweep-two{background:#426d60;top:51%;transform:rotate(11deg)}
+.cg-artwork-sweep-three{background:#244e42;top:65%;transform:rotate(-8deg)}
+.cg-artwork-forest .cg-artwork-sun{background:#e6d7b0;right:10%;top:22%}
+.cg-artwork-forest .cg-artwork-sweep-one{background:#8aaf95}.cg-artwork-forest .cg-artwork-sweep-two{background:#507d6a}.cg-artwork-forest .cg-artwork-sweep-three{background:#164232}
+.cg-artwork-wave .cg-artwork-sun{display:none}.cg-artwork-wave .cg-artwork-sweep-one{background:#a4c7bd;top:13%;transform:rotate(-24deg);height:64%;opacity:.8}.cg-artwork-wave .cg-artwork-sweep-two{background:#427e78;top:42%;height:84%;transform:rotate(18deg)}.cg-artwork-wave .cg-artwork-sweep-three{background:#20554f;top:69%;height:70%;transform:rotate(-12deg)}
+.cg-artwork-moon .cg-artwork-sun,.cg-artwork-glacier .cg-artwork-sun{background:#f6e6cc;right:16%;top:13%;width:65px;height:65px;box-shadow:0 0 0 19px #f1e8de17}
+.cg-artwork-moon .cg-artwork-sweep-one,.cg-artwork-glacier .cg-artwork-sweep-one{background:#8b96b2}.cg-artwork-moon .cg-artwork-sweep-two,.cg-artwork-glacier .cg-artwork-sweep-two{background:#536784}.cg-artwork-moon .cg-artwork-sweep-three,.cg-artwork-glacier .cg-artwork-sweep-three{background:#293f59}
+.cg-artwork-peach{background:#f2c4a7}.cg-artwork-peach .cg-artwork-sun{background:#fff1d9}.cg-artwork-peach .cg-artwork-sweep-one{background:#edaf99}.cg-artwork-peach .cg-artwork-sweep-two{background:#d98e80}.cg-artwork-peach .cg-artwork-sweep-three{background:#a96268}
+.cg-artwork-coast{background:#c1d5cf}.cg-artwork-coast .cg-artwork-sun{background:#f9ead9}.cg-artwork-coast .cg-artwork-sweep-one{background:#95c2bc}.cg-artwork-coast .cg-artwork-sweep-two{background:#5d9897}.cg-artwork-coast .cg-artwork-sweep-three{background:#376e78}
+.cg-artwork-sage{background:#d6dfcb}.cg-artwork-sage .cg-artwork-sun{background:#f9efd6}.cg-artwork-sage .cg-artwork-sweep-one{background:#b5c9a8}.cg-artwork-sage .cg-artwork-sweep-two{background:#87a98a}.cg-artwork-sage .cg-artwork-sweep-three{background:#48775f}
+.cg-v4-low-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(215px,.85fr);gap:14px;margin-top:22px}
+.cg-v4-today{background:#e8e8dd;border-radius:13px;position:relative;overflow:hidden;min-height:215px;isolation:isolate;padding:26px}
+.cg-v4-today>div:first-child{position:relative;z-index:2}
+.cg-v4-today h2{font-family:var(--well-display);letter-spacing:-.055em;font-weight:850;font-size:clamp(22px,2.5vw,33px);margin:13px 0 9px}
+.cg-v4-today-time{display:block;font-size:12px;color:#718175;font-weight:700}
+.cg-v4-start{display:inline-flex;align-items:center;gap:8px;background:#285b40;color:white;font-size:12px;font-weight:800;border-radius:30px;padding:11px 17px;margin-top:22px}
+.cg-v4-today>.cg-artwork{left:59%;background:transparent;opacity:.9}
+.cg-artwork-today .cg-artwork-sun{right:22%;width:115px;height:115px;top:9%;background:#eba976}
+.cg-artwork-today .cg-artwork-sweep-one{background:#d4d3ae}.cg-artwork-today .cg-artwork-sweep-two{background:#97ac83}.cg-artwork-today .cg-artwork-sweep-three{background:#4b7855}
+.cg-v4-side-note{border:1px solid #dce1d6;background:#fffdf7;border-radius:13px;padding:26px;display:flex;flex-direction:column;align-items:flex-start}
+.cg-v4-side-note h3{font-weight:800;font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:-.035em;margin:16px 0 auto}
+.cg-v4-side-note a{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;margin-top:22px;color:#2b6247}
+.cg-v4-guided{margin-top:37px}
+.cg-v4-section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.cg-v4-section-heading h2{font-size:clamp(25px,2.7vw,33px);font-weight:850;letter-spacing:-.055em;margin:7px 0 0}
+.cg-v4-section-heading>a{font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;color:#397251}
+.cg-v4-filter-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.cg-v4-filter-row button{border-radius:100px;border:1px solid #d8e1d6;background:#fffdf8;color:#607464;font-size:12px;font-weight:750;padding:9px 14px;white-space:nowrap}
+.cg-v4-filter-row button[aria-pressed=true]{background:#275b41;color:white;border-color:#275b41}
+.cg-v4-session-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.cg-v4-session{display:flex;flex-direction:column;border:1px solid #e1e4da;background:#fffef9;border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cg-v4-session>.cg-artwork{position:relative;inset:auto;width:100%;height:112px}
+.cg-v4-session>.cg-artwork .cg-artwork-sun{width:42px;height:42px}
+.cg-v4-session-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:71px;padding:13px}
+.cg-v4-session-caption>span:first-child{min-width:0;display:grid;gap:6px}
+.cg-v4-session-caption strong{font-size:12px;font-weight:800;letter-spacing:-.02em}
+.cg-v4-session-caption small{font-size:11px;color:#7c8d81}
+.cg-v4-session-action{height:28px;width:28px;border:1px solid #b7cbbb;flex:none;border-radius:50%;display:grid;place-items:center;color:#285b40}
+.cg-v4-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:25px}
+.cg-v4-extras a{display:flex;align-items:center;gap:12px;background:#e9ede3;border-radius:9px;padding:15px;color:#3b6049;font-size:12px;font-weight:800}
+.cg-v4-extras a svg:last-child{margin-left:auto}
+.cg-v4-boho{text-align:right;margin-top:25px}.cg-v4-boho button{border:none;background:#285b40;color:white;padding:12px 17px;border-radius:30px;font-size:12px;font-weight:750}
+.cg-v4-boho>div{text-align:left;margin-top:15px}
+@media(max-width:1100px){.cg-v4-app-shell{grid-template-columns:175px minmax(0,1fr);gap:22px}.cg-v4-session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cg-v4-generator-label{font-size:16px}}
+@media(max-width:790px){.cg-v4-app-shell{display:block;padding:23px 19px 70px}.cg-v4-sidebar{display:none}.cg-v4-intro{padding-bottom:23px}.cg-v4-intro p{display:none}}
+@media(max-width:590px){.cg-v4-intro h1{font-size:34px}.cg-v4-tool-row{grid-template-columns:1fr;gap:9px}.cg-v4-generator{min-height:88px;flex-direction:row;align-items:center;gap:13px;padding:17px}.cg-v4-generator-label{flex:1}.cg-v4-tool-arrow{position:static}.cg-v4-practices{gap:8px;margin-top:11px}.cg-v4-practice{min-height:135px;padding:12px}.cg-v4-practice-icon{width:32px;height:32px}.cg-v4-practice>strong{font-size:13px}.cg-v4-practice-arrow{display:none}.cg-v4-low-row{grid-template-columns:1fr}.cg-v4-today{min-height:185px}.cg-v4-side-note{display:none}.cg-v4-session-grid{gap:9px}.cg-v4-session>.cg-artwork{height:94px}.cg-v4-session-caption{padding:10px}.cg-v4-session-caption strong{font-size:11px}.cg-v4-extras{grid-template-columns:1fr}}
