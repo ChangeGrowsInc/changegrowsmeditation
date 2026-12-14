@@ -3,8 +3,9 @@ import {STYLES} from './styles.mjs';
 import {CLIENT} from './client.mjs';
 import {GUIDED_PRACTICES} from './practices.mjs';
 import {GUIDED_CUES} from './guided.mjs';
+import {billingIsConfigured,startCheckout,startPortal,processStripeWebhook} from './billing.mjs';
 
-const APP_VERSION='wellness-restoration-0.2.0';
+const APP_VERSION='wellness-restoration-0.3.0';
 const READABLE=new Set(['wellness_quotes','wellness_readings','wellness_prompts','wellness_articles','wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const WRITABLE=new Set(['wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const EDITABLE=new Set(['wellness_journal_entries','wellness_routines']);
@@ -79,10 +80,34 @@ export default {
    if(url.pathname==='/styles.css'&&req.method==='GET')return new Response(STYLES,{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=3600','x-robots-tag':'noindex'}});
    if(url.pathname==='/client.js'&&req.method==='GET')return new Response(CLIENT,{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
    if(url.pathname==='/api/config'&&req.method==='GET')return json({url:env.SUPABASE_URL,key:env.SUPABASE_PUBLISHABLE_KEY,staging:true});
+   if(url.pathname==='/api/stripe/webhook'&&req.method==='POST')return processStripeWebhook(req,env);
    if(url.pathname.startsWith('/api/')){
     const session=await authenticated(req,env);
     if(!session)return error('Private preview access required.',401);
     if(url.pathname==='/api/session'&&req.method==='GET')return json({preview:true,user:{id:session.user.id,email:session.user.email,user_metadata:session.user.user_metadata||{}}});
+    if(url.pathname==='/api/membership'&&req.method==='GET'){
+     const response=await supabase(req,env,'/rest/v1/rpc/wellness_member_state',{method:'POST',headers:{authorization:'Bearer '+session.token},body:'{}'});
+     if(!response.ok)return error('Could not retrieve membership.',502);
+     const current=await response.json();
+     return json({...current,billing_ready:billingIsConfigured(env),monthly_price_usd:9,annual_price_usd:84});
+    }
+    if(url.pathname==='/api/billing/checkout'&&req.method==='POST')return startCheckout(req,env,session);
+    if(url.pathname==='/api/billing/portal'&&req.method==='POST')return startPortal(req,env,session);
+    if(url.pathname==='/api/legacy/requests'&&req.method==='GET'){
+     const r=await supabase(req,env,'/rest/v1/wellness_legacy_link_requests?select=id,status,requested_at,original_email&order=requested_at.desc&limit=10',
+       {headers:{authorization:'Bearer '+session.token}});
+     if(!r.ok)return error('Could not load account recovery requests.',502);
+     return new Response(r.body,{status:r.status,headers:{'content-type':'application/json','cache-control':'no-store'}});
+    }
+    if(url.pathname==='/api/legacy/request'&&req.method==='POST'){
+     let body;try{body=await req.json()}catch{return error('Invalid account recovery request.',400)}
+     const email=String(body?.original_email||'').trim().toLowerCase();
+     if(email.length>254||!/^\S+@\S+\.\S+$/.test(email))return error('Enter the email from your original Wellness account.',400);
+     const r=await supabase(req,env,'/rest/v1/rpc/wellness_request_legacy_link',
+       {method:'POST',headers:{authorization:'Bearer '+session.token},body:JSON.stringify({p_original_email:email})});
+     if(!r.ok)return error('Could not submit recovery request.',r.status===403?403:502);
+     return new Response(r.body,{status:r.status,headers:{'content-type':'application/json','cache-control':'no-store'}});
+    }
     if(url.pathname==='/api/guided-list'&&req.method==='GET')return json(GUIDED_PRACTICES);
     if(url.pathname.startsWith('/api/guided/')&&req.method==='GET'){
      const id=url.pathname.slice('/api/guided/'.length);
