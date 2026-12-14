@@ -1,36 +1,54 @@
 # ChangeGrows Wellness
 
-A calm, lightweight daily wellness application focused on repeatable mindful practices, not an endlessly growing content feed.
+A calm, independently deployable, mobile-first subscription wellness experience. **All meditation timer durations are free, forever.** Membership sells enhancements, not additional meditation time.
 
-## Restoration status
-The original GitHub repository contained only this README at restoration kickoff (December 14, 2026). Earlier application UI and data may reside in the original Base44 project and must be inventoried and recovered before replacing or claiming parity. This repository is the restoration workspace, **not** evidence that the legacy app or production deployment has been recovered.
+## Verified recovery inventory (December 14, 2026)
 
-## Product scope (preserve existing requirements)
-- Daily two-minute prompt, with free practice sessions up to five minutes and Member sessions up to thirty minutes.
-- Guided breathwork: Steady for free, advanced patterns for Member.
-- Practice streaks and consistency percentage across the experience.
-- Curated quote library with topics, saved quotes, deeper readings, and progress.
-- Member journaling, routines, soundscapes, premium backgrounds, and deep dives.
-- Team experience with facilitators and shared streaks, gated from individual rollout if unfinished.
-- Original calming green, brown, beige and white visual identity.
-- Accessible, responsive mobile-first experience and transparent account/privacy controls.
+The standalone GitHub repository initially contained only README.md. The *original ChangeGrows Base44 application* (app ID `6aec669d28bff0517c66ecdb`) is accessible and contains reusable Wellness source, although the legacy standalone screen routes and all production integrations are not yet recovered or verified.
 
-## Membership
-Free: daily prompt, up-to-five-minute meditation, Steady breathwork, basic quotes and streaks.
+Confirmed reusable source:
+- `src/components/wellness/WellnessHome.jsx`, `WellnessNavigation.jsx`, `wellness-home.css`
+- `src/components/practice/PracticeReturnSummary.jsx`, `PracticeStreak.jsx`
+- `src/components/today/PersonalPractice.jsx`, `DailyRitual.jsx`, `WellnessOfWeek.jsx`
+- `src/components/quotes/`, `src/components/articles/`, `src/components/team/`
+- `src/lib/streak.js`, `src/lib/wellness-guided-content.js`, `src/lib/wellness-guided-scripts.server.js`
+- `src/data/plans.js` identifies historical $9 monthly / $84 annual and IDs `member-monthly` / `member-annual`; **not yet validated against live Stripe**.
+- Data schemas: `WellnessPrompt`, `Quote`, `QuoteReading`, `SavedQuote`, `QuotePulse`, plus other related personal wellness collections.
+- Existing tests: `tests/wellness-guided-content.test.js`, `tests/wellness-weekly-progress.test.js`, `tests/public-quote-portability.test.js`, and related privacy tests.
+- Legacy scenic assets are referenced through Base44 media URLs; inventory/copy authorized assets before removing Base44 hosting dependencies.
 
-Member: **$9/month** (legacy planned price; verify actual Stripe live product before activating checkout), thirty-minute sessions, premium breathwork patterns, quote deep dives, saved content, soundscapes, journal/routines and premium appearance.
+**Important:** this is a *source inventory*, not a completed source export or proof that data, payments, deployments, signed-in experiences or media are safely migrated. Do not modify the live ChangeGrows Base44 source simply to extract Wellness.
 
-Membership access must come from a verified backend entitlement synchronized by Stripe webhooks, never from front-end flags. Preserve existing Stripe configuration and avoid creating duplicate products or prices without checking the account.
+## Product and membership contract
 
-## Recovery checklist
-1. Inventory the legacy Base44 Wellness app: source/export, design assets, content tables, settings, permissions and user records.
-2. Recover the original visuals and working flows without breaking any existing users.
-3. Add independently deployed frontend, secure authentication and persistent storage.
-4. Verify timers, breathwork animations, session logs, streak calculation, saved quotes, readings, journals and device behavior.
-5. Connect existing live Stripe billing with idempotent webhook handling, plan entitlement changes, retries, cancellation and refunds. Restrict premium API operations server-side.
-6. Add founder reporting: gross monthly recurring revenue, successful charges, Stripe fees, infrastructure spend, refunds, net contribution and conversion.
-7. Run mobile, accessibility, data-isolation, billing, rate-limit and cost-cap checks in private staging.
-8. Only after successful verification, restore Wellness to the ChangeGrows companies directory and release public pages.
+### Free — $0
+- Unlimited meditation timer **with no duration cap**, with accessible basic timer controls.
+- Daily two-minute prompts and reflection.
+- Steady breathing and basic breathwork.
+- Free quote library, basic affirmations, saved quotes for signed-in users, streaks and consistency.
+- Basic background and soundscape options where previously available.
 
-## Launch discipline
-Keep this a deliberately narrow, self-serve product. The priority is recurring value and positive unit economics rather than an expensive content or AI feature backlog. Passive revenue still requires upkeep, billing support and customer acquisition.
+### Member — $9/month or $84/year
+- Everything in Free, plus premium soundscapes and backgrounds.
+- Advanced breathwork patterns and expanded routines.
+- Complete deep-dive reading library, expanded saved content and journaling.
+- Personalized Boho companion/coaching only when separately validated for availability, permission and cost.
+
+Do not show a duration-based upgrade banner, paywall unlimited meditation, silently change prices, or create duplicate live Stripe products/prices. Verify any existing seven-day trial before advertising it.
+
+## Restoration phases and release gates
+
+1. **Recover legacy source, artwork, content and data.** Inventory legacy pages/components/assets/schemas and export both source and database records with integrity verification. Keep rights and user privacy intact.
+2. **Migrate to Cloudflare + Supabase.** Deploy independent frontend/server routes, configure secure authenticated persistence, RLS and secrets in private staging. Migrate identities and content safely.
+3. **Restore features.** Free unlimited meditation timer, guided practice, breathing, soundscapes, routines, journal, quotes, deep dives, saved history, streaks and teams only when tested.
+4. **Correct subscription UX.** Show $9 monthly and $84 annual, clear free/member entitlements and reliable upgrade flows. Free timer access must be regression-tested.
+5. **Reconnect Stripe.** Audit existing *live* product/price/customer resources before changing configurations; never take live payments without verified entitlements and checkout.
+6. **Automate subscriptions.** Verify webhook signatures, idempotency, renewals, payment failures, cancellation, refund and subscription reconciliation; enforce on backend.
+7. **Unify founder reporting.** Gross MRR, active memberships, Stripe fees, infrastructure cost, refunds, churn, conversion, contribution profit.
+8. **Test and publicly relaunch.** End-to-end tests, accessibility, mobile, authentication isolation, billing, observability and rollback. Only then restore navigation on ChangeGrowsInc.com.
+
+## Release discipline
+The existing repo is currently a **restoration workspace**, not a live or completed app. Run and verify private staging first. Keep the original polished green, brown, beige and cream identity, artwork and animations. Avoid disrupting other ChangeGrows products.
+
+## Economics
+Keep basic timer, breathing and streak functions client-side where safe. Premium delivery and provider-backed features need rate limits and unit-cost budgets. Recurring subscriptions can reduce manual work but are not zero-maintenance.
