@@ -1,4 +1,5 @@
 import {MARKUP} from './markup.mjs';
+import {GENERATOR_DATA} from './generator-content.mjs';
 import {STYLES} from './styles.mjs';
 import {CLIENT} from './client.mjs';
 import {GUIDED_PRACTICES} from './practices.mjs';
@@ -82,6 +83,7 @@ export default {
    if(url.pathname==='/api/config'&&req.method==='GET')return json({url:env.SUPABASE_URL,key:env.SUPABASE_PUBLISHABLE_KEY,staging:env.WELLNESS_PUBLIC_FREE!=='true',publicFree:env.WELLNESS_PUBLIC_FREE==='true'});
    if(url.pathname==='/api/stripe/webhook'&&req.method==='POST')return processStripeWebhook(req,env);
    if(env.WELLNESS_PUBLIC_FREE==='true'&&url.pathname.startsWith('/api/')){
+    if(req.method==='GET'&&url.pathname==='/api/generator-content')return json(GENERATOR_DATA);
     if(req.method==='GET'&&url.pathname==='/api/guided-list')return json(GUIDED_PRACTICES.filter(p=>!p.member));
     if(req.method==='GET'&&url.pathname.startsWith('/api/guided/')){const id=url.pathname.slice('/api/guided/'.length);const practice=GUIDED_PRACTICES.find(p=>p.id===id&&!p.member);return practice&&GUIDED_CUES[id]?json({practice,cues:GUIDED_CUES[id]}):error('Practice unavailable.',404)}
     if(req.method==='GET'&&url.pathname.startsWith('/api/data/')){const table=url.pathname.slice('/api/data/'.length);if(!['wellness_quotes','wellness_prompts','wellness_articles','wellness_readings'].includes(table))return error('Account features coming later.',403);const upstream=await supabase(req,env,'/rest/v1/'+table+url.search);return new Response(upstream.body,{status:upstream.status,headers:{'content-type':'application/json','cache-control':'no-store'}})}
