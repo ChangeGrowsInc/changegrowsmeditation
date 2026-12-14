@@ -2,6 +2,7 @@ name: Wellness original React build
 on:
   push:
     branches:
+      - main
       - restore/base44-visual-parity
     paths:
       - 'original-react/**'
@@ -34,3 +35,10 @@ jobs:
           test -f original-react/dist/media/scenes/coast.jpg
           test -f original-react/dist/media/audio/rain.mp3
           test -f original-react/dist/media/narration/two-minute-reset/0.mp3
+      - name: Package deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wellness-original-react-dist
+          path: original-react/dist/
+          if-no-files-found: error
+          retention-days: 7
