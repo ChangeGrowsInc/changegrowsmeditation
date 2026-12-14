@@ -1,7 +1,8 @@
 # ChangeGrows Wellness — independent private staging
 
 Cloudflare Worker: `changegrows-wellness-private`  
-Private preview: https://changegrows-wellness-private.sh24dywbws.workers.dev/  
+Private preview (first-party): https://wellness-preview.changegrowsinc.com/  
+Fallback URL: https://changegrows-wellness-private.sh24dywbws.workers.dev/  
 Branch: `restore-wellness-from-base44` (draft PR #2; not merged or publicly relaunched)
 
 ## What is running
@@ -34,6 +35,15 @@ Use existing `changegrows-core-staging` Supabase project; all Wellness tables us
 - SQL RLS simulation: founder preview sees 376 quotes and 154 deep dives; non-preview user sees only 233 free quotes and zero deep dives.
 - A 90-minute meditation record and a journal write succeeded as the preview account under RLS in rolled-back transactions (no test records retained).
 - Syntax and app contract CI passed for prior deployed version. Recheck CI after every update.
+
+## New December 14 readiness work
+- Connected a first-party Cloudflare Worker Domain at `wellness-preview.changegrowsinc.com` without changing the public ChangeGrows homepage.
+- Added private Account and Membership pages. Account Recovery requests are written to Supabase, tied to the authenticated owner and blocked pending proof of ownership of the original Base44 email. Five old records remain in quarantine; no migration was performed automatically.
+- Added an in-app **Run account checks** button. It reads the real authenticated session and owner-scoped records through Supabase, without altering saved content. The owner must sign in and run this check; simulated login tests do not prove the owner's actual password works.
+- Added Stripe Checkout, Billing Portal and signed webhook implementation in `app/billing.mjs`. All payment actions remain disabled unless a live Stripe restricted/secret key, webhook signing secret, Supabase service-role credential and vetted Wellness monthly/annual price IDs are securely bound to Cloudflare. An idempotent Stripe event ledger protects membership changes.
+- Audited the live ChangeGrows Stripe catalog (29 products and 39 prices): **no Wellness product/price exists**. Stripe Tax is active, with an Arkansas tax registration. Product tax classification must be finalized before creating the exact $9 monthly / $84 annual prices. No Stripe catalog changes or charges were made.
+- Browser mobile layout test verified 60 page/width combinations (320, 360, 390, 430, 768 pixels) with zero horizontal overflow. CSS was subsequently improved for 44-pixel tap targets and iPhone safe areas; these final changes require final deployment/retest.
+- GitHub Actions CI now checks signature verification, billing disabled-by-default, trusted price selection and the recovery workflow. Schema migrations are in `supabase/migrations/`.
 
 ## Still needed before public launch
 - Owner/browser acceptance testing for login and every interaction on iPhone and desktop.
