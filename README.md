@@ -1,7 +1,7 @@
 # ChangeGrows Wellness
 
 **Independent Cloudflare + Supabase private staging now deployed (December 14, 2026).**  
-[Open founder-only preview](https://changegrows-wellness-private.sh24dywbws.workers.dev/) · [Restoration pull request](https://github.com/ChangeGrowsInc/changegrowsmeditation/pull/2) · [Engineering tracker](https://github.com/ChangeGrowsInc/changegrowsmeditation/issues/1)
+[Open founder-only preview](https://wellness-preview.changegrowsinc.com/) · [Restoration pull request](https://github.com/ChangeGrowsInc/changegrowsmeditation/pull/2) · [Engineering tracker](https://github.com/ChangeGrowsInc/changegrowsmeditation/issues/1)
 
 ## Membership policy — unchanged
 - **Free:** All meditation timer durations (including custom longer sessions), 2-minute prompts, basic breathwork, basic quotes and practice streaks.
@@ -31,3 +31,14 @@
 - Comprehensive mobile, accessibility, content-rights, security, load and rollback testing before public relaunch.
 
 Architecture and verification details: [app/README.md](app/README.md). Source modules in `app/`, SQL migrations in `supabase/migrations/`, GH Actions in `.github/workflows/`.
+
+## Private relaunch readiness (December 14, 2026)
+
+- First-party founder preview: https://wellness-preview.changegrowsinc.com/ (Cloudflare-backed, login protected).
+- **Account:** Existing ChangeGrows Supabase identity is reused. The Account tab has a real-session diagnostic button. An actual founder login needs the owner to sign in; cross-product one-click SSO is still blocked by the missing central `changegrowsinc.com/login` route.
+- **Recovery:** Five historical personal records are still quarantined. A secure request, original-email ownership map and server-side verified-transfer procedure are ready; no records transfer before both identities are verified.
+- **Mobile:** 60 route-and-width combinations across 320–768px passed in a browser with mocked authentication. Original responsive visuals retained, 44px mobile tap targets and safe-area spacing added; native iOS Safari/audio interaction remains an owner acceptance step.
+- **Billing:** Live Stripe catalog had no Wellness product or price. Private code includes Checkout/portal endpoints, Stripe signature verification, event idempotency, and server-validated subscriptions. Payment buttons are **disabled**, with no live charges, until product tax code, vetted $9/month and $84/year prices, and restricted secrets/webhook are configured.
+- CI: [Independent staging checks](https://github.com/ChangeGrowsInc/changegrowsmeditation/actions) run against original content, free timers and payment-security contracts.
+
+The public ChangeGrows homepage and other products remain unchanged. See `app/README.md` for architecture.
