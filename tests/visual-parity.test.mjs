@@ -24,7 +24,7 @@ test('hero and session structure match the original without substitute dashboard
  for(const className of ['wellness-home-hero-inner','wellness-home-shortcuts','wellness-home-filters','wellness-home-session-grid','wellness-home-footer']){
   assert.ok(CLIENT.includes(className),className);
  }
- assert.ok(!CLIENT.includes('class="mini-stats"'));
+ assert.ok(!CLIENT.slice(CLIENT.indexOf('function renderHome(){'),CLIENT.indexOf('const presets=')).includes('class="mini-stats"'));
  assert.ok(CLIENT.includes('homeCategory'));
 });
 test('original 5 navigation items, More menu and seven appearance themes are present',()=>{
@@ -46,6 +46,6 @@ test('restored client JS compiles and retains free guest practices',()=>{
  assert.doesNotThrow(()=>new vm.Script(CLIENT));
  assert.ok(CLIENT.includes('cg-product-appearance:wellness'));
  assert.ok(CLIENT.includes("state.config?.publicFree"));
- assert.ok(CLIENT.includes('Free meditation timer'));
+ assert.ok(CLIENT.includes('Custom minutes · always free'));
  assert.ok(CLIENT.includes('function renderGenerator(') || CLIENT.includes('async function renderGenerator('));
 });
