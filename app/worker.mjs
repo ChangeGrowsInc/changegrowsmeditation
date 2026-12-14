@@ -5,7 +5,7 @@ import {GUIDED_PRACTICES} from './practices.mjs';
 import {GUIDED_CUES} from './guided.mjs';
 import {billingIsConfigured,startCheckout,startPortal,processStripeWebhook} from './billing.mjs';
 
-const APP_VERSION='wellness-restoration-0.3.0';
+const APP_VERSION='wellness-public-free-0.4.0';
 const READABLE=new Set(['wellness_quotes','wellness_readings','wellness_prompts','wellness_articles','wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const WRITABLE=new Set(['wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const EDITABLE=new Set(['wellness_journal_entries','wellness_routines']);
@@ -75,12 +75,18 @@ export default {
  async fetch(req,env){
   const url=new URL(req.url);
   try{
-   if(url.pathname==='/health'&&req.method==='GET')return json({ok:true,service:'ChangeGrows Wellness',stage:'private-preview',version:APP_VERSION});
+   if(url.pathname==='/health'&&req.method==='GET')return json({ok:true,service:'ChangeGrows Wellness',stage:env.WELLNESS_PUBLIC_FREE==='true'?'public-free':'private-preview',version:APP_VERSION});
    if(url.pathname.startsWith('/media/')&&req.method==='GET')return handleMedia(url);
    if(url.pathname==='/styles.css'&&req.method==='GET')return new Response(STYLES,{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=3600','x-robots-tag':'noindex'}});
    if(url.pathname==='/client.js'&&req.method==='GET')return new Response(CLIENT,{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});
-   if(url.pathname==='/api/config'&&req.method==='GET')return json({url:env.SUPABASE_URL,key:env.SUPABASE_PUBLISHABLE_KEY,staging:true});
+   if(url.pathname==='/api/config'&&req.method==='GET')return json({url:env.SUPABASE_URL,key:env.SUPABASE_PUBLISHABLE_KEY,staging:env.WELLNESS_PUBLIC_FREE!=='true',publicFree:env.WELLNESS_PUBLIC_FREE==='true'});
    if(url.pathname==='/api/stripe/webhook'&&req.method==='POST')return processStripeWebhook(req,env);
+   if(env.WELLNESS_PUBLIC_FREE==='true'&&url.pathname.startsWith('/api/')){
+    if(req.method==='GET'&&url.pathname==='/api/guided-list')return json(GUIDED_PRACTICES.filter(p=>!p.member));
+    if(req.method==='GET'&&url.pathname.startsWith('/api/guided/')){const id=url.pathname.slice('/api/guided/'.length);const practice=GUIDED_PRACTICES.find(p=>p.id===id&&!p.member);return practice&&GUIDED_CUES[id]?json({practice,cues:GUIDED_CUES[id]}):error('Practice unavailable.',404)}
+    if(req.method==='GET'&&url.pathname.startsWith('/api/data/')){const table=url.pathname.slice('/api/data/'.length);if(!['wellness_quotes','wellness_prompts','wellness_articles','wellness_readings'].includes(table))return error('Account features coming later.',403);const upstream=await supabase(req,env,'/rest/v1/'+table+url.search);return new Response(upstream.body,{status:upstream.status,headers:{'content-type':'application/json','cache-control':'no-store'}})}
+    return error('Account and membership features are not available in this release.',403);
+   }
    if(url.pathname.startsWith('/api/')){
     const session=await authenticated(req,env);
     if(!session)return error('Private preview access required.',401);
@@ -123,7 +129,7 @@ export default {
    }
    if(req.method!=='GET'||url.pathname!=='/')return error('Not found.',404);
    const contentSecurityPolicy="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://accounts.changegrowsinc.com "+env.SUPABASE_URL+"; media-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
-   return new Response(MARKUP,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':contentSecurityPolicy,'x-frame-options':'DENY','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':'noindex,nofollow'}});
+   return new Response(MARKUP,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':contentSecurityPolicy,'x-frame-options':'DENY','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':env.WELLNESS_PUBLIC_FREE==='true'?'index,follow':'noindex,nofollow'}});
   }catch(e){return error('Wellness staging request failed.',500)}
  }
 };
