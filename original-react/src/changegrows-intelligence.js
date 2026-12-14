@@ -7,6 +7,8 @@ const ALLOWED_KINDS=new Set(["tool_opened","tool_completed","feature_favorited",
 const ALLOWED_PURPOSES=new Set(["product_analytics","experience_personalization","ad_personalization"]);
 export async function recordChangeGrowsSignal({company,category,kind="category_viewed",purpose="experience_personalization"}={}){
  if(!ALLOWED_COMPANIES.has(company)||!ALLOWED_CATEGORIES.has(category)||!ALLOWED_KINDS.has(kind)||!ALLOWED_PURPOSES.has(purpose))return false;
+ if(typeof document==="undefined"||!document.hasStorageAccess)return false;
+ try{if(!await document.hasStorageAccess())return false;}catch{return false}
  try{
   const r=await fetch(CORE+"/api/intelligence/event",{method:"POST",mode:"cors",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({company,category,kind,purpose}),cache:"no-store"});
   return r.ok&&(await r.json()).recorded===true;
