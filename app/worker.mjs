@@ -20,6 +20,12 @@ async function supabase(req,env,path,options={}){
 async function authenticated(req,env){
  const token=bearer(req);
  if(!token)return null;
+ // OAuth sessions must be issued for Wellness, not Marketplace or Clarity.
+ if(token.split('.').length===3){
+  try{const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+   if(claims.client_id&&claims.client_id!=='d70ffa6c-3664-4312-959c-9a4677a92233')return null;
+  }catch{return null}
+ }
  const verify=await supabase(req,env,'/auth/v1/user',{headers:{authorization:'Bearer '+token}});
  if(!verify.ok)return null;
  const user=await verify.json();
