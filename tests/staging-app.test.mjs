@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {CLIENT} from '../app/client.mjs';
+import {STYLES} from '../app/styles.mjs';
+import {MARKUP} from '../app/markup.mjs';
+import {GUIDED_CUES} from '../app/guided.mjs';
+import {GUIDED_PRACTICES} from '../app/practices.mjs';
+test('browser code parses',()=>assert.doesNotThrow(()=>new vm.Script(CLIENT)));
+test('eight authored guided scripts are preserved',()=>{assert.equal(GUIDED_PRACTICES.length,8);for(const p of GUIDED_PRACTICES)assert.ok(GUIDED_CUES[p.id]?.length>=5);});
+test('original responsive styles are preserved',()=>{assert.ok(STYLES.includes('.wellness-home-hero'));assert.ok(STYLES.includes('@media(max-width:540px)'));assert.ok(MARKUP.includes('ChangeGrows Wellness'));});
+test('browser code does not call Base44',()=>{for(const s of [CLIENT,STYLES,MARKUP])assert.ok(!s.includes('media.base44.com')&&!s.includes('base44Client'));});
+test('meditation remains free at long durations',()=>{assert.ok(CLIENT.includes('1,2,3,5,10,15,20,30,45,60,90,120'));assert.ok(CLIENT.includes('n>1440'));});

@@ -1,54 +1,44 @@
 # ChangeGrows Wellness
 
-A calm, independently deployable, mobile-first subscription wellness experience. **All meditation timer durations are free, forever.** Membership sells enhancements, not additional meditation time.
+**Independent Cloudflare + Supabase private staging now deployed (December 14, 2026).**  
+[Open founder-only preview](https://wellness-preview.changegrowsinc.com/) · [Restoration pull request](https://github.com/ChangeGrowsInc/changegrowsmeditation/pull/2) · [Engineering tracker](https://github.com/ChangeGrowsInc/changegrowsmeditation/issues/1)
 
-## Verified recovery inventory (December 14, 2026)
+## Membership policy — unchanged
+- **Free:** All meditation timer durations (including custom longer sessions), 2-minute prompts, basic breathwork, basic quotes and practice streaks.
+- **Member ($9/month or $84/year):** Premium ambient experiences, advanced breathwork, guided sessions, backgrounds, readings, expanded journaling/routines and enhanced support.
+- A meditation timer duration is **never** a reason to require an upgrade.
+- Pricing and membership access are represented in the restored app; **Stripe billing and the production paid lifecycle are not connected yet**. Do not create duplicate live prices.
 
-The standalone GitHub repository initially contained only README.md. The *original ChangeGrows Base44 application* (app ID `6aec669d28bff0517c66ecdb`) is accessible and contains reusable Wellness source, although the legacy standalone screen routes and all production integrations are not yet recovered or verified.
+## What was recovered
+- **47 original Base44 code/schema files** preserved under `legacy-source/` without modifying the original app.
+- **55 original media files** preserved under `public/media/`: 4 scenic images, 3 nature recordings, 48 narrated guide clips. Verified SHA-256 inventory at `assets/recovered-checksums.json`.
+- **376 quotes**, **154 linked deep dives**, **10 daily prompts** and **11 original essays** restored into independent Supabase staging with row-level security.
+- Original authored guided cue timing, home layout, colors, and responsive visual styling preserved.
+- Five personal historical records securely quarantined in Supabase pending identity mapping between Base44 and the shared ChangeGrows Supabase Auth account (not visible in UI until verified).
 
-Confirmed reusable source:
-- `src/components/wellness/WellnessHome.jsx`, `WellnessNavigation.jsx`, `wellness-home.css`
-- `src/components/practice/PracticeReturnSummary.jsx`, `PracticeStreak.jsx`
-- `src/components/today/PersonalPractice.jsx`, `DailyRitual.jsx`, `WellnessOfWeek.jsx`
-- `src/components/quotes/`, `src/components/articles/`, `src/components/team/`
-- `src/lib/streak.js`, `src/lib/wellness-guided-content.js`, `src/lib/wellness-guided-scripts.server.js`
-- `src/data/plans.js` identifies historical $9 monthly / $84 annual and IDs `member-monthly` / `member-annual`; **not yet validated against live Stripe**.
-- Data schemas: `WellnessPrompt`, `Quote`, `QuoteReading`, `SavedQuote`, `QuotePulse`, plus other related personal wellness collections.
-- Existing tests: `tests/wellness-guided-content.test.js`, `tests/wellness-weekly-progress.test.js`, `tests/public-quote-portability.test.js`, and related privacy tests.
-- Legacy scenic assets are referenced through Base44 media URLs; inventory/copy authorized assets before removing Base44 hosting dependencies.
+## What is available on private staging
+- Cloudflare Worker `changegrows-wellness-private` serves standalone browser application and API. Browser assets no longer request Base44.
+- Existing Supabase Auth identity, private founder-only preview gate, and RLS-protected personal records.
+- Free meditation timers (custom session lengths), breathwork, 3 recovered nature recordings plus synthesized ambience, original guided sessions and narration, quote library, saved quotes, long-form readings, journal, routines and streak calculation.
+- Browser mock-auth smoke tests verified home, 90-minute free timer, quotes, journal, routines and guided playback. Database ownership/entitlement tests verified founder vs nonfounder visibility.
+- No changes to the public ChangeGrows navigation or other business applications.
 
-**Important:** this is a *source inventory*, not a completed source export or proof that data, payments, deployments, signed-in experiences or media are safely migrated. Do not modify the live ChangeGrows Base44 source simply to extract Wellness.
+## What's still unfinished
+- Verify the real owner's browser sign-in and all operations end-to-end; recover historical activity only after account ownership is matched.
+- Seamless sign-in across all ChangeGrows domains is not completed; private preview shares the Supabase Auth project but has its own session origin.
+- Migrate 55 binaries from GitHub raw staging cache to Cloudflare R2/Static Assets for production serving.
+- Confirm premium access on payment status and complete Stripe checkout, secure signed webhooks, cancellation, refunds and founder revenue/cost reporting.
+- Comprehensive mobile, accessibility, content-rights, security, load and rollback testing before public relaunch.
 
-## Product and membership contract
+Architecture and verification details: [app/README.md](app/README.md). Source modules in `app/`, SQL migrations in `supabase/migrations/`, GH Actions in `.github/workflows/`.
 
-### Free — $0
-- Unlimited meditation timer **with no duration cap**, with accessible basic timer controls.
-- Daily two-minute prompts and reflection.
-- Steady breathing and basic breathwork.
-- Free quote library, basic affirmations, saved quotes for signed-in users, streaks and consistency.
-- Basic background and soundscape options where previously available.
+## Private relaunch readiness (December 14, 2026)
 
-### Member — $9/month or $84/year
-- Everything in Free, plus premium soundscapes and backgrounds.
-- Advanced breathwork patterns and expanded routines.
-- Complete deep-dive reading library, expanded saved content and journaling.
-- Personalized Boho companion/coaching only when separately validated for availability, permission and cost.
+- First-party founder preview: https://wellness-preview.changegrowsinc.com/ (Cloudflare-backed, login protected).
+- **Account:** Existing ChangeGrows Supabase identity is reused. The Account tab has a real-session diagnostic button. An actual founder login needs the owner to sign in; cross-product one-click SSO is still blocked by the missing central `changegrowsinc.com/login` route.
+- **Recovery:** Five historical personal records are still quarantined. A secure request, original-email ownership map and server-side verified-transfer procedure are ready; no records transfer before both identities are verified.
+- **Mobile:** 60 route-and-width combinations across 320–768px passed in a browser with mocked authentication. Original responsive visuals retained, 44px mobile tap targets and safe-area spacing added; native iOS Safari/audio interaction remains an owner acceptance step.
+- **Billing:** Live Stripe catalog had no Wellness product or price. Private code includes Checkout/portal endpoints, Stripe signature verification, event idempotency, and server-validated subscriptions. Payment buttons are **disabled**, with no live charges, until product tax code, vetted $9/month and $84/year prices, and restricted secrets/webhook are configured.
+- CI: [Independent staging checks](https://github.com/ChangeGrowsInc/changegrowsmeditation/actions) run against original content, free timers and payment-security contracts.
 
-Do not show a duration-based upgrade banner, paywall unlimited meditation, silently change prices, or create duplicate live Stripe products/prices. Verify any existing seven-day trial before advertising it.
-
-## Restoration phases and release gates
-
-1. **Recover legacy source, artwork, content and data.** Inventory legacy pages/components/assets/schemas and export both source and database records with integrity verification. Keep rights and user privacy intact.
-2. **Migrate to Cloudflare + Supabase.** Deploy independent frontend/server routes, configure secure authenticated persistence, RLS and secrets in private staging. Migrate identities and content safely.
-3. **Restore features.** Free unlimited meditation timer, guided practice, breathing, soundscapes, routines, journal, quotes, deep dives, saved history, streaks and teams only when tested.
-4. **Correct subscription UX.** Show $9 monthly and $84 annual, clear free/member entitlements and reliable upgrade flows. Free timer access must be regression-tested.
-5. **Reconnect Stripe.** Audit existing *live* product/price/customer resources before changing configurations; never take live payments without verified entitlements and checkout.
-6. **Automate subscriptions.** Verify webhook signatures, idempotency, renewals, payment failures, cancellation, refund and subscription reconciliation; enforce on backend.
-7. **Unify founder reporting.** Gross MRR, active memberships, Stripe fees, infrastructure cost, refunds, churn, conversion, contribution profit.
-8. **Test and publicly relaunch.** End-to-end tests, accessibility, mobile, authentication isolation, billing, observability and rollback. Only then restore navigation on ChangeGrowsInc.com.
-
-## Release discipline
-The existing repo is currently a **restoration workspace**, not a live or completed app. Run and verify private staging first. Keep the original polished green, brown, beige and cream identity, artwork and animations. Avoid disrupting other ChangeGrows products.
-
-## Economics
-Keep basic timer, breathing and streak functions client-side where safe. Premium delivery and provider-backed features need rate limits and unit-cost budgets. Recurring subscriptions can reduce manual work but are not zero-maintenance.
+The public ChangeGrows homepage and other products remain unchanged. See `app/README.md` for architecture.

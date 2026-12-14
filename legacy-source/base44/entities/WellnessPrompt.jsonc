@@ -1,0 +1,66 @@
+{
+  "name": "WellnessPrompt",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short name of the morning practice, three to six words."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What the person actually does, one or two sentences."
+    },
+    "minutes": {
+      "type": "number",
+      "description": "How long the practice takes, in minutes."
+    },
+    "focus": {
+      "type": "string",
+      "enum": [
+        "Gratitude",
+        "Calm",
+        "Focus",
+        "Energy",
+        "Connection"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "yellow",
+        "green",
+        "pink"
+      ],
+      "description": "What the practice works on, shown as a label on the card."
+    },
+    "sort": {
+      "type": "number",
+      "description": "Display order, ascending."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional longer note about the practice, up to 1000 characters."
+    }
+  },
+  "required": [
+    "title",
+    "prompt"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
