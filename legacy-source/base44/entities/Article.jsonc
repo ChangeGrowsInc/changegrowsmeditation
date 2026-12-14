@@ -1,0 +1,131 @@
+{
+  "name": "Article",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the piece, or the chapter it is taken from."
+    },
+    "author": {
+      "type": "string",
+      "description": "Who wrote the original text."
+    },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "Emotional wellness",
+        "Confidence",
+        "Workplace stress",
+        "Rest",
+        "Relationships",
+        "Purpose",
+        "Grief",
+        "Kindness"
+      ],
+      "enumColors": [
+        "purple",
+        "yellow",
+        "red",
+        "blue",
+        "pink",
+        "green",
+        "gray",
+        "blue"
+      ],
+      "description": "The wellness topic this reading belongs to, used for browsing and for the daily rotation."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Two or three plain sentences on what the reading offers, in ChangeGrows' own words."
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "One verbatim opening line or two, shown on cards."
+    },
+    "body": {
+      "type": "string",
+      "description": "The verbatim public domain passage itself."
+    },
+    "editorial_reflection": {
+      "type": "string",
+      "description": "Original ChangeGrows long-form interpretation that unpacks the source passage with context, nuance and real-world application."
+    },
+    "practice": {
+      "type": "string",
+      "description": "One small activity to try after reading, in ChangeGrows' own words."
+    },
+    "prompts": {
+      "type": "string",
+      "description": "Three reflection questions, one per line."
+    },
+    "reading_minutes": {
+      "type": "number",
+      "description": "Estimated reading time, calculated from the complete reading and its original passage."
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "free",
+        "member"
+      ],
+      "enumColors": [
+        "green",
+        "purple"
+      ],
+      "default": "free",
+      "description": "Member readings open their practice and reflection prompts to members only."
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "sort": {
+      "type": "number",
+      "description": "Library order, ascending."
+    },
+    "source_title": {
+      "type": "string",
+      "description": "The book or collection the passage comes from."
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Link to the verified public domain edition."
+    },
+    "publication_year": {
+      "type": "integer",
+      "description": "Publication year of the original work or cited translation."
+    },
+    "translator": {
+      "type": "string",
+      "description": "Translator of the cited English edition, where applicable."
+    },
+    "rights": {
+      "type": "string",
+      "description": "Verified copyright status of this text and translation."
+    }
+  },
+  "required": [
+    "title",
+    "author",
+    "topic",
+    "body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

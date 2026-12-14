@@ -1,0 +1,62 @@
+{
+  "name": "PracticeCheckIn",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the practice was done, in the site's timezone, YYYY-MM-DD. One row per person per day."
+    },
+    "prompt_id": {
+      "type": "string",
+      "description": "Id of the wellness prompt that was done that morning."
+    },
+    "prompt_title": {
+      "type": "string",
+      "description": "Title of that prompt, kept so a streak reads back nicely later."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional short reflection about this check-in, up to 1000 characters."
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "great",
+        "good",
+        "okay",
+        "low",
+        "overwhelmed",
+        ""
+      ],
+      "description": "Optional mood selected during a personal wellness check-in."
+    },
+    "energy": {
+      "type": "string",
+      "enum": [
+        "high",
+        "steady",
+        "low",
+        ""
+      ],
+      "description": "Optional energy level selected during a personal wellness check-in."
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
