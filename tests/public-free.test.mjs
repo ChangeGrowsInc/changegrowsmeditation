@@ -25,6 +25,8 @@ test('private API, journals, memberships, and Stripe are unavailable to anonymou
 test('public library requests use Supabase anon RLS instead of the failing Worker data proxy',()=>{
  assert.ok(CLIENT.includes("new URL('/rest/v1/'+part,state.config.url)"));
  assert.ok(CLIENT.includes("headers:{apikey:state.config.key}"));
- assert.ok(CLIENT.includes("state.config?.publicFree?tabs.filter"));
+ assert.ok(CLIENT.includes("const more=[['Affirmations'"));
+ assert.ok(CLIENT.includes("if(!state.config?.publicFree)more.push"));
+ assert.ok(CLIENT.includes("cg-wellness-more"));
  assert.ok(CLIENT.includes('const publicTabs=new Set('));
 });
