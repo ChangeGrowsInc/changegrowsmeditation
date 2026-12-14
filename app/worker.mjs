@@ -1,5 +1,5 @@
 import {MARKUP} from './markup.mjs';
-import {GENERATOR_DATA} from './generator-content.mjs';
+import {GENERATOR_DATA,AFFIRMATION_LIBRARY,GATHA_LIBRARY} from './generator-content.mjs';
 import {STYLES} from './styles.mjs';
 import {CLIENT} from './client.mjs';
 import {GUIDED_PRACTICES} from './practices.mjs';
@@ -84,6 +84,7 @@ export default {
    if(url.pathname==='/api/stripe/webhook'&&req.method==='POST')return processStripeWebhook(req,env);
    if(env.WELLNESS_PUBLIC_FREE==='true'&&url.pathname.startsWith('/api/')){
     if(req.method==='GET'&&url.pathname==='/api/generator-content')return json(GENERATOR_DATA);
+    if(req.method==='GET'&&url.pathname==='/api/wellness-library')return json({affirmations:AFFIRMATION_LIBRARY,gathas:GATHA_LIBRARY});
     if(req.method==='GET'&&url.pathname==='/api/guided-list')return json(GUIDED_PRACTICES.filter(p=>!p.member));
     if(req.method==='GET'&&url.pathname.startsWith('/api/guided/')){const id=url.pathname.slice('/api/guided/'.length);const practice=GUIDED_PRACTICES.find(p=>p.id===id&&!p.member);return practice&&GUIDED_CUES[id]?json({practice,cues:GUIDED_CUES[id]}):error('Practice unavailable.',404)}
     if(req.method==='GET'&&url.pathname.startsWith('/api/data/')){const table=url.pathname.slice('/api/data/'.length);if(!['wellness_quotes','wellness_prompts','wellness_articles','wellness_readings'].includes(table))return error('Account features coming later.',403);const upstream=await supabase(req,env,'/rest/v1/'+table+url.search);return new Response(upstream.body,{status:upstream.status,headers:{'content-type':'application/json','cache-control':'no-store'}})}
@@ -129,7 +130,7 @@ export default {
     if(url.pathname.startsWith('/api/data/'))return handleData(req,env,url,session);
     return error('Not found.',404);
    }
-   if(req.method==='GET'&&env.WELLNESS_PUBLIC_FREE==='true'&&['/quote-generator','/affirmation-generator','/gatha-generator'].includes(url.pathname))return new Response(null,{status:302,headers:{location:env.WELLNESS_PUBLIC_ORIGIN+'/#'+url.pathname.slice(1),'cache-control':'no-store'}});
+   if(req.method==='GET'&&env.WELLNESS_PUBLIC_FREE==='true'&&['/quote-generator','/affirmation-generator','/gatha-generator','/affirmations','/gathas'].includes(url.pathname))return new Response(null,{status:302,headers:{location:env.WELLNESS_PUBLIC_ORIGIN+'/#'+url.pathname.slice(1),'cache-control':'no-store'}});
    if(req.method!=='GET'||url.pathname!=='/')return error('Not found.',404);
    const contentSecurityPolicy="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://accounts.changegrowsinc.com "+env.SUPABASE_URL+"; media-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
    return new Response(MARKUP,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':contentSecurityPolicy,'x-frame-options':'DENY','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-robots-tag':env.WELLNESS_PUBLIC_FREE==='true'?'index,follow':'noindex,nofollow'}});
