@@ -5,7 +5,7 @@ import {GUIDED_PRACTICES} from './practices.mjs';
 import {GUIDED_CUES} from './guided.mjs';
 
 const APP_VERSION='wellness-restoration-0.2.0';
-const READABLE=new Set(['wellness_quotes','wellness_readings','wellness_prompts','wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
+const READABLE=new Set(['wellness_quotes','wellness_readings','wellness_prompts','wellness_articles','wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const WRITABLE=new Set(['wellness_practice_sessions','wellness_saved_content','wellness_journal_entries','wellness_routines']);
 const EDITABLE=new Set(['wellness_journal_entries','wellness_routines']);
 const DELETABLE=new Set(['wellness_saved_content','wellness_journal_entries','wellness_routines']);
