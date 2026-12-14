@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import wellness from '../app/worker.mjs';
-import {GENERATOR_DATA,AFFIRMATION_LIBRARY,GATHA_LIBRARY} from '../app/generator-content.mjs';
+import {GENERATOR_DATA,AFFIRMATION_LIBRARY,GATHA_LIBRARY,WELLNESS_PILLARS} from '../app/generator-content.mjs';
 import {CLIENT} from '../app/client.mjs';
 import {STYLES} from '../app/styles.mjs';
 const origin='https://wellness.changegrowsinc.com';
@@ -70,4 +70,16 @@ test('Affirmation and gatha libraries are public and read-only',async()=>{
   assert.equal(redirect.headers.get('location'),origin+'/#'+name);
  }
  assert.equal((await wellness.fetch(new Request(origin+'/api/wellness-library',{method:'POST'}),env)).status,403);
+});
+
+test('Eight original pillars and restored navigation are present',async()=>{
+ assert.equal(WELLNESS_PILLARS.length,8);
+ assert.deepEqual(WELLNESS_PILLARS.map(x=>x.title),['Emotional','Physical','Social','Intellectual','Spiritual','Occupational','Financial','Environmental']);
+ const r=await wellness.fetch(new Request(origin+'/api/wellness-library'),env);
+ assert.equal((await r.json()).pillars.length,8);
+ const redirect=await wellness.fetch(new Request(origin+'/eight-pillars'),env);
+ assert.equal(redirect.status,302);
+ assert.equal(redirect.headers.get('location'),origin+'/#eight-pillars');
+ assert.ok(CLIENT.includes('function renderWellnessPillars()'));
+ assert.ok(CLIENT.includes('class="cg-wellness-more"'));
 });
