@@ -1,0 +1,119 @@
+{
+  "name": "Quote",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "The quote itself, one to three sentences."
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "Self-worth",
+        "Anxiety",
+        "Rest",
+        "Boundaries",
+        "Grief",
+        "Change",
+        "Relationships",
+        "Purpose",
+        "Productivity",
+        "Stress Relief",
+        "Daily Motivation",
+        "Happiness",
+        "Peace",
+        "Calm",
+        "Gratitude",
+        "Hope",
+        "Kindness"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "green",
+        "yellow",
+        "gray",
+        "pink",
+        "red",
+        "blue",
+        "green",
+        "blue",
+        "yellow",
+        "yellow",
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "green"
+      ],
+      "description": "Emotional theme used for filtering and for the office display collections."
+    },
+    "author": {
+      "type": "string",
+      "default": "ChangeGrows"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "free",
+        "member"
+      ],
+      "enumColors": [
+        "green",
+        "purple"
+      ],
+      "default": "free",
+      "description": "Member-tier quotes carry a deep dive only members can open."
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "sort": {
+      "type": "number",
+      "description": "Feed order, ascending."
+    },
+    "source_title": {
+      "type": "string",
+      "description": "Original work and section, noting excerpts where applicable."
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Link to the verified public-domain edition."
+    },
+    "publication_year": {
+      "type": "integer",
+      "description": "Publication year of the original work or the cited translation."
+    },
+    "translator": {
+      "type": "string",
+      "description": "Translator of the cited English edition, where applicable."
+    },
+    "rights": {
+      "type": "string",
+      "description": "Verified copyright status of this text and translation."
+    }
+  },
+  "required": [
+    "text",
+    "theme"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

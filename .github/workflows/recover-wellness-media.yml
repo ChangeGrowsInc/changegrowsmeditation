@@ -1,0 +1,37 @@
+name: Restore Wellness original media
+on:
+  workflow_dispatch:
+  push:
+    branches: [restore-wellness-from-base44]
+    paths:
+      - assets/legacy-manifest.json
+      - scripts/recover-legacy-assets.mjs
+      - .github/workflows/recover-wellness-media.yml
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download and checksum original ChangeGrows media
+        run: node scripts/recover-legacy-assets.mjs
+      - name: Preserve media as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wellness-original-media
+          path: |
+            public/media/**
+            assets/recovered-checksums.json
+          retention-days: 30
+      - name: Commit recovered original assets to restoration branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media assets/recovered-checksums.json
+          if ! git diff --cached --quiet; then git commit -m "assets: preserve original Wellness artwork and narration"; git push; fi

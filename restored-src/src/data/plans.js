@@ -1,0 +1,48 @@
+export const plans = [
+  {
+    id: "free",
+    name: "Free",
+    price: "$0",
+    cadence: "forever",
+    summary:
+      "Search and read the free quote library. No card and no account needed to start reading.",
+    features: [
+      "Every quote in the free library",
+      "Search by word, author or feeling",
+      "Meditation timer at every duration and steady breathing",
+      "Rain soundscape for meditation and routines",
+      "Selected affirmations, gathas, and daily check-ins",
+      "Save quotes once you have an account",
+      "Boho answers wellness questions",
+      "Boho helps with the meditation timer, breathing exercise, and daily quote",
+    ],
+    cta: "Browse the library",
+    href: "/quotes",
+  },
+  {
+    id: "member",
+    name: "Member",
+    price: "$9",
+    cadence: "per month",
+    note: "or $84 a year, two months on us",
+    trial: "7 days free, card required",
+    summary:
+      "A fuller wellness experience with guided practices, premium meditation backgrounds, expanded breathwork, and the complete reading library.",
+    features: [
+      "Every quote deep dive and weekly new writing",
+      "Custom meditation backgrounds",
+      "Expanded breathwork: box breathing, longer exhales, and 4–7–8",
+      "All five soundscapes for meditation and personal routines",
+      "Expanded morning and evening routine options",
+      "Unlimited saved quotes, readings, and personal history",
+      "Expanded wellness collections and early access to new tools",
+      "Cancel any time from your account",
+      "Boho remembers you",
+      "Boho is your personal coach and journaling partner",
+      "Boho creates things for you, including quote cards and images",
+      "Boho completes tasks for you",
+    ],
+    highlight: true,
+    products: { monthly: "member-monthly", annual: "member-annual" },
+  },
+];

@@ -1,0 +1,48 @@
+{
+  "name": "QuotePulse",
+  "type": "object",
+  "properties": {
+    "team_id": {
+      "type": "string",
+      "description": "Team whose member tapped. The record never stores who tapped."
+    },
+    "quote_id": {
+      "type": "string",
+      "description": "The line that helped."
+    },
+    "theme": {
+      "type": "string",
+      "description": "Theme of that line, for the team's feedback chart."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional short note about this tap, up to 1000 characters."
+    }
+  },
+  "required": [
+    "team_id",
+    "quote_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
