@@ -2,9 +2,9 @@ name: Wellness independent staging checks
 on:
   push:
     branches: [restore-wellness-from-base44]
-    paths: ['app/**', 'tests/staging-app.test.mjs', '.github/workflows/wellness-staging-ci.yml']
+    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs', '.github/workflows/wellness-staging-ci.yml']
   pull_request:
-    paths: ['app/**', 'tests/staging-app.test.mjs']
+    paths: ['app/**', 'tests/staging-app.test.mjs', 'tests/billing-and-recovery.test.mjs']
 permissions:
   contents: read
 jobs:
