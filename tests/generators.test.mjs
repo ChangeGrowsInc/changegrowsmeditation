@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import wellness from '../app/worker.mjs';
-import {GENERATOR_DATA} from '../app/generator-content.mjs';
+import {GENERATOR_DATA,AFFIRMATION_LIBRARY,GATHA_LIBRARY} from '../app/generator-content.mjs';
 import {CLIENT} from '../app/client.mjs';
 import {STYLES} from '../app/styles.mjs';
 const origin='https://wellness.changegrowsinc.com';
@@ -46,4 +46,28 @@ test('Private content and identity endpoints remain unavailable to anonymous gue
  for(const pathname of ['/api/session','/api/membership','/api/data/wellness_journal_entries']){
   assert.equal((await wellness.fetch(new Request(origin+pathname),env)).status,403);
  }
+});
+
+test('Original Base44 libraries contain the preserved groups and moments',()=>{
+ assert.equal(AFFIRMATION_LIBRARY.groups.length,4);
+ assert.equal(AFFIRMATION_LIBRARY.confidenceGroup.items.length,6);
+ assert.equal(GATHA_LIBRARY.length,24);
+ assert.equal(GATHA_LIBRARY[0].moment,'Waking Up');
+ assert.equal(GATHA_LIBRARY.at(-1).moment,'Before Sleep');
+ assert.ok(CLIENT.includes('function renderWellnessLibrary('));
+ assert.ok(CLIENT.includes('cgGathaQuery'));
+ assert.ok(STYLES.includes('.cg-original-library .cg-affirmation-row'));
+});
+test('Affirmation and gatha libraries are public and read-only',async()=>{
+ const response=await wellness.fetch(new Request(origin+'/api/wellness-library'),env);
+ assert.equal(response.status,200);
+ const data=await response.json();
+ assert.equal(data.gathas.length,24);
+ assert.equal(data.affirmations.groups[0].title,'Morning Grounding');
+ for(const name of ['affirmations','gathas']){
+  const redirect=await wellness.fetch(new Request(origin+'/'+name),env);
+  assert.equal(redirect.status,302);
+  assert.equal(redirect.headers.get('location'),origin+'/#'+name);
+ }
+ assert.equal((await wellness.fetch(new Request(origin+'/api/wellness-library',{method:'POST'}),env)).status,403);
 });
