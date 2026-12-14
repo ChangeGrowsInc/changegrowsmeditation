@@ -4,7 +4,7 @@ const STRIPE_API='https://api.stripe.com/v1';
 const stripePattern=/^(price|sub|cus|evt)_[A-Za-z0-9]+$/;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export function billingIsConfigured(env){
- return Boolean(env.STRIPE_SECRET_KEY?.startsWith('sk_live_')&&
+ return Boolean(/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY||'')&&
  env.STRIPE_WEBHOOK_SECRET?.startsWith('whsec_')&&
  env.SUPABASE_SERVICE_ROLE_KEY&&
  env.WELLNESS_MONTHLY_PRICE_ID?.startsWith('price_')&&
